@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alien Character — AUI Challenge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="viewport">
+      <main class="page" data-name="Main page">
+        <div class="scene-bg" data-name="bg" aria-hidden="true">
+          <div class="scene-bg__gradient"></div>
+        </div>
+
+        <div class="logo" aria-hidden="true">
+          <img src="assets/logo.svg" alt="" />
+        </div>
+
+        <div class="character-shadow" id="characterShadow" aria-hidden="true">
+          <div class="character-shadow__scale" id="characterShadowCore">
+            <div class="character-shadow__shape"></div>
+          </div>
+        </div>
+
+        <div class="character-group" id="characterGroup">
+          <div class="character" aria-hidden="true">
+            <img src="assets/character.png" alt="" />
+          </div>
+
+          <div class="eye-area" id="eyeArea" data-name="eye area" aria-hidden="true">
+            <svg
+              class="eyes"
+              viewBox="0 0 212 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <filter
+                  id="leftEyeGlow"
+                  x="44"
+                  y="27"
+                  width="56"
+                  height="66"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feMorphology
+                    radius="2"
+                    operator="dilate"
+                    in="SourceAlpha"
+                    result="effect1_dropShadow"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="6" />
+                  <feComposite in2="hardAlpha" operator="out" />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0.964706 0 0 0 0 0.937255 0 0 0 0 0.901961 0 0 0 0.7 0"
+                  />
+                  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" />
+                </filter>
+                <filter
+                  id="rightEyeGlow"
+                  x="112"
+                  y="27"
+                  width="56"
+                  height="66"
+                  filterUnits="userSpaceOnUse"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                  <feColorMatrix
+                    in="SourceAlpha"
+                    type="matrix"
+                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                    result="hardAlpha"
+                  />
+                  <feMorphology
+                    radius="2"
+                    operator="dilate"
+                    in="SourceAlpha"
+                    result="effect1_dropShadow"
+                  />
+                  <feOffset />
+                  <feGaussianBlur stdDeviation="6" />
+                  <feComposite in2="hardAlpha" operator="out" />
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0.964706 0 0 0 0 0.937255 0 0 0 0 0.901961 0 0 0 0.7 0"
+                  />
+                  <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" />
+                  <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" />
+                </filter>
+              </defs>
+              <g id="eyesMotion">
+                <g id="eyesGroup" class="eyes-group">
+                  <g class="eye eye--left" id="leftEye" data-name="left eye" filter="url(#leftEyeGlow)">
+                    <ellipse cx="72" cy="60" rx="14" ry="19" fill="white" />
+                  </g>
+                  <g class="eye eye--right" id="rightEye" data-name="right eye" filter="url(#rightEyeGlow)">
+                    <ellipse cx="140" cy="60" rx="14" ry="19" fill="white" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <div class="eye-message" id="eyeMessage" aria-hidden="true">
+              <span class="eye-message__text" data-text="ты чё пёс?">ты чё пёс?</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="ui" aria-label="Элементы управления">
+        <button class="icon-button menu" type="button" aria-label="Меню">
+          <span class="hamburger" aria-hidden="true">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--middle"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </span>
+        </button>
+
+        <button class="icon-button music" type="button" aria-label="Музыка">
+          <img src="assets/music-icon.svg" alt="" />
+        </button>
+
+        <p class="title">Alien Character</p>
+
+        <button class="play-button" type="button">Play Now</button>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
